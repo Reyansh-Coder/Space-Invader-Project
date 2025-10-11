@@ -21,7 +21,7 @@ pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
 # Background
-background = pygame.image.load('download.png')
+background = pygame.image.load("download.png")
 
 # Caption and Icon
 pygame.display.set_caption("Space Invader")
@@ -111,46 +111,47 @@ while running:
                 playerX_change = -5
             if event.key == pygame.K_RIGHT:
                 playerX_change = 5
-                if event.key == pygame.K_SPACE and bullet_state == "ready":
-                    bulletX = playerX
-                    fire_bullet(bulletX, bulletY)
-            if event.type == pygame.KEYUP and event.key in [pygame.K_LEFT, pygame.K_RIGHT]:
-                playerX_change = 0
+            if event.key == pygame.K_SPACE and bullet_state == "ready":
+                bulletX = playerX
+                fire_bullet(bulletX, bulletY)
+        if event.type == pygame.KEYUP and event.key in [pygame.K_LEFT, pygame.K_RIGHT]:
+            playerX_change = 0
 
 # Player Movement
-playerX += playerX_change
-playerX = max(0, min(playerX, SCREEN_WIDTH - 64))
+    playerX += playerX_change
+    playerX = max(0, min(playerX, SCREEN_WIDTH - 64))
 # 64 is the size of the player
-# Enemy Movement
-for i in range(num_of_enemies):
-    if enemyY[i] > 340:  # Game Over Condition
-        for j in range(num_of_enemies):
-            enemyY[j] = 2000
-        game_over_text()
-        break
 
-    enemyX[i] += enemyX_change[i]
-    if enemyX[i] <= 0 or enemyX[i] >= SCREEN_WIDTH - 64:
-        enemyX_change[i] *= -1
-        enemyY[i] += enemyY_change[i]
+# Enemy Movement
+    for i in range(num_of_enemies):
+        if enemyY[i] > 340:  # Game Over Condition
+            for j in range(num_of_enemies):
+                enemyY[j] = 2000
+            game_over_text()
+            break
+
+        enemyX[i] += enemyX_change[i]
+        if enemyX[i] <= 0 or enemyX[i] >= SCREEN_WIDTH - 64:
+            enemyX_change[i] *= -1
+            enemyY[i] += enemyY_change[i]
 
     # Collision Check
-    if isCollision(enemyX[i], enemyY[i], bulletX, bulletY):
-        bulletY = PLAYER_START_Y
-        bullet_state = "ready"
-        score_value += 1
-        enemyX[i] = random.randint(0, SCREEN_WIDTH - 64)
-        enemyY[i] = random.randint(ENEMY_START_Y_MIN, ENEMY_START_Y_MAX)
-    enemy(enemyX[i], enemyY[i], i)
+        if isCollision(enemyX[i], enemyY[i], bulletX, bulletY):
+            bulletY = PLAYER_START_Y
+            bullet_state = "ready"
+            score_value += 1
+            enemyX[i] = random.randint(0, SCREEN_WIDTH - 64)
+            enemyY[i] = random.randint(ENEMY_START_Y_MIN, ENEMY_START_Y_MAX)
+        enemy(enemyX[i], enemyY[i], i)
 
 # Bullet Movement
-if bulletY <= 0:
-    bulletY = PLAYER_START_Y
-    bullet_state = "ready"
-elif bullet_state == "fire":
-    fire_bullet(bulletX, bulletY)
-    bulletY -= bulletY_change
+    if bulletY <= 0:
+        bulletY = PLAYER_START_Y
+        bullet_state = "ready"
+    elif bullet_state == "fire":
+        fire_bullet(bulletX, bulletY)
+        bulletY -= bulletY_change
 
-player(playerX, playerY)
-show_score(textX, textY)
-pygame.display.update()
+    player(playerX, playerY)
+    show_score(textX, textY)
+    pygame.display.update()
